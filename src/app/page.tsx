@@ -1,11 +1,105 @@
-export default function Home() {
+import Link from "next/link";
+import { getDirectory } from "@/lib/directory";
+import { ProfileCard } from "@/components/ProfileCard";
+
+export const metadata = {
+  title: "Student Directory",
+  description:
+    "Browse Buildemics students: research projects, builds and skills. Search by skill, subject, grade or project.",
+};
+
+type Params = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.slice(0, 100) || undefined;
+
+const input =
+  "w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm outline-none focus:border-spark focus:ring-2 focus:ring-spark/20";
+
+export default async function Home({ searchParams }: { searchParams: Params }) {
+  const sp = await searchParams;
+  const filters = {
+    q: one(sp.q),
+    skill: one(sp.skill),
+    subject: one(sp.subject),
+    grade: one(sp.grade),
+    project: one(sp.project),
+  };
+  const { profiles, total, facets } = await getDirectory(filters);
+  const active = Object.values(filters).some(Boolean);
+
   return (
-    <section className="rounded-2xl bg-lavender p-8">
-      <h1 className="text-3xl font-bold md:text-4xl">Student Directory</h1>
-      <p className="mt-2 text-ink/70">Research, projects and skills from Buildemics students.</p>
-      <button className="mt-6 rounded-lg bg-gradient-to-r from-lilac to-deep px-5 py-2.5 font-semibold text-white">
-        Brand check
-      </button>
-    </section>
+    <div className="space-y-8">
+      <section className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
+        <h1 className="text-3xl font-bold md:text-4xl">
+          Buildemics <span className="text-spark">Student Directory</span>
+        </h1>
+        <p className="mt-2 max-w-2xl text-ink/70">
+          Research, projects and skills from school students building real things with PhD mentors.
+        </p>
+
+        <form method="get" className="mt-6 space-y-3" role="search">
+          <div className="flex gap-2">
+            <input
+              name="q"
+              type="search"
+              defaultValue={filters.q}
+              placeholder="Search names, skills, subjects, projects..."
+              aria-label="Search the directory"
+              className={input}
+            />
+            <button className="shrink-0 rounded-lg bg-spark px-5 py-2 text-sm font-semibold text-white hover:bg-deep">
+              Search
+            </button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Select name="skill" label="Skill" value={filters.skill} options={facets.skills} />
+            <Select name="subject" label="Subject" value={filters.subject} options={facets.subjects} />
+            <Select name="grade" label="Grade" value={filters.grade} options={facets.grades} />
+            <div>
+              <label htmlFor="project" className="mb-1 block text-xs font-semibold text-ink/70">Project</label>
+              <input id="project" name="project" defaultValue={filters.project} placeholder="e.g. weather app" className={input} />
+            </div>
+          </div>
+          {active && (
+            <Link href="/" className="inline-block text-sm font-semibold text-spark hover:text-deep">
+              Clear all filters
+            </Link>
+          )}
+        </form>
+      </section>
+
+      <section aria-live="polite">
+        <p className="mb-4 text-sm text-ink/60">
+          {active ? `${profiles.length} of ${total} students` : `${total} ${total === 1 ? "student" : "students"}`}
+        </p>
+        {profiles.length === 0 ? (
+          <div className="rounded-2xl bg-lavender p-8 text-center">
+            <p className="font-semibold">{total === 0 ? "No profiles yet." : "No students match those filters."}</p>
+            {active && <p className="mt-1 text-sm text-ink/70">Try fewer filters or a different search.</p>}
+          </div>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {profiles.map((p) => (
+              <li key={p.slug}>
+                <ProfileCard p={p} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Select({ name, label, value, options }: { name: string; label: string; value?: string; options: string[] }) {
+  return (
+    <div>
+      <label htmlFor={name} className="mb-1 block text-xs font-semibold text-ink/70">{label}</label>
+      <select id={name} name={name} defaultValue={value ?? ""} className={input}>
+        <option value="">All</option>
+        {options.map((o) => (
+          <option key={o} value={o}>{o}</option>
+        ))}
+      </select>
+    </div>
   );
 }
