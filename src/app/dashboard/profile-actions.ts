@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { refreshProfileEmbedding } from "@/lib/embeddings";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { generateProfile, LlmError } from "@/lib/llm";
@@ -62,10 +64,13 @@ export async function saveProfileAction(input: unknown, publish: boolean): Promi
     return { ok: false, message: `${first.path.join(".") || "Profile"}: ${first.message}` };
   }
 
-  await db.profile.update({
+  const saved = await db.profile.update({
     where: { userId: session.user.id },
     data: { ...parsed.data, grade: normalizeGrade(parsed.data.grade), published: publish },
+    select: { id: true },
   });
+  // Refresh the search embedding after the response is sent; failures are logged and never block saving.
+  after(() => refreshProfileEmbedding(saved.id));
   revalidatePath("/dashboard");
   revalidatePath("/");
   return { ok: true, message: publish ? "Published." : "Draft saved." };

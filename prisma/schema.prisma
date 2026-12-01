@@ -50,6 +50,10 @@ model Profile {
   resumeFileName String?
   projectNotes String? @db.Text
 
+  // Semantic search: normalised embedding of the public text, and a hash to skip re-embedding unchanged text.
+  embedding     Float[]
+  embeddingHash String?
+
   // For rate-limiting AI generation per user.
   aiGeneratedAt DateTime?
 

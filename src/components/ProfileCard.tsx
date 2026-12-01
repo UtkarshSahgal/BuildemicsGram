@@ -12,7 +12,7 @@ export function ResearcherBadge() {
   );
 }
 
-export function ProfileCard({ p }: { p: DirectoryProfile }) {
+export function ProfileCard({ p, related = false }: { p: DirectoryProfile; related?: boolean }) {
   const meta = [p.grade, p.school].filter(Boolean).join(" · ");
   return (
     <Link
@@ -21,9 +21,14 @@ export function ProfileCard({ p }: { p: DirectoryProfile }) {
         p.isFeaturedResearcher ? "bg-lavender ring-1 ring-lilac" : "bg-white"
       }`}
     >
-      {p.isFeaturedResearcher && (
-        <div className="mb-3">
-          <ResearcherBadge />
+      {(p.isFeaturedResearcher || related) && (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {p.isFeaturedResearcher && <ResearcherBadge />}
+          {related && (
+            <span className="rounded-full border border-spark px-2.5 py-0.5 text-xs font-semibold text-spark">
+              Related match
+            </span>
+          )}
         </div>
       )}
       <h2 className="text-lg font-bold group-hover:text-spark">{p.name}</h2>

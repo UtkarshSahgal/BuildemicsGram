@@ -23,7 +23,8 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
     grade: one(sp.grade),
     project: one(sp.project),
   };
-  const { profiles, total, facets } = await getDirectory(filters);
+  const { profiles, total, facets, semantic, meaningOnly } = await getDirectory(filters);
+  const related = new Set(meaningOnly);
   const active = Object.values(filters).some(Boolean);
 
   return (
@@ -47,7 +48,7 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder="Search names, skills, subjects, projects..."
+              placeholder='Try "students who did climate research"'
               aria-label="Search the directory"
               className={input}
             />
@@ -75,6 +76,8 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
       <section aria-live="polite">
         <p className="mb-4 text-sm text-ink/60">
           {active ? `${profiles.length} of ${total} students` : `${total} ${total === 1 ? "student" : "students"}`}
+          {semantic === "used" && " · Smart search: also matches by meaning"}
+          {semantic === "unavailable" && " · Smart search is unavailable right now; showing keyword matches"}
         </p>
         {profiles.length === 0 ? (
           <div className="rounded-2xl bg-lavender p-8 text-center">
@@ -85,7 +88,7 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {profiles.map((p) => (
               <li key={p.slug}>
-                <ProfileCard p={p} />
+                <ProfileCard p={p} related={related.has(p.slug)} />
               </li>
             ))}
           </ul>

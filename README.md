@@ -15,6 +15,20 @@ Auth.js v5, Google Gemini with Zod-validated structured output.
 5. **Edit every field**, then publish.
 6. **Browse** the public directory at `/` with search and skill / subject / grade / project filters, no login needed.
 
+## Semantic search
+
+The directory search box understands meaning as well as keywords, so "students who did climate research" also finds
+work on environmental science or water sustainability.
+
+- Each profile's public text (headline, skills, subjects, research, projects; not name, school or links) is embedded with
+  Gemini `gemini-embedding-001` (768 dimensions) when it is saved, and stored in Postgres as a float array.
+- A query is embedded, compared to each profile by cosine similarity, and merged with the keyword match. A result needs a
+  score of at least 0.60 and must be within 0.08 of the best match, so unrelated queries return nothing.
+- Meaning-only matches are tagged "Related match". Exact filters (skill, subject, grade, project) always apply.
+- Embeddings are never sent to the browser. Query embeddings are cached and throttled; if the embedding call fails, search
+  falls back to keyword matching and says so.
+- After seeding or changing the embedding model, run `npm run db:embed` to (re)compute embeddings.
+
 ## AI quality and safety
 
 - The resume is treated as untrusted data: the prompt tells the model never to follow instructions inside it, never to invent facts, and to leave unknown fields empty. A planted "ignore all instructions" line in a test resume was ignored.
@@ -49,6 +63,7 @@ npm install
 cp .env.example .env   # then fill in values
 npx prisma migrate deploy
 npm run db:seed        # 9 fictional sample profiles
+npm run db:embed       # compute search embeddings (needs GEMINI_API_KEY)
 npm run dev
 ```
 

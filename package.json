@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:embed": "tsx prisma/embed.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

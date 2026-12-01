@@ -17,6 +17,7 @@ export async function clearEntries() {
       hideSchool: false,
       resumeText: null, resumeFileName: null, projectNotes: null,
       published: false,
+      embedding: [], embeddingHash: null,
     },
   });
   revalidatePath("/dashboard");
