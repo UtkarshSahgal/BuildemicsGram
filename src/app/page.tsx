@@ -28,6 +28,11 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
 
   return (
     <div className="space-y-8">
+      {one(sp.deleted) === "1" && (
+        <p role="status" className="rounded-xl bg-lavender px-4 py-3 text-sm font-semibold text-spark">
+          Your account and all your data have been deleted.
+        </p>
+      )}
       <section className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
         <h1 className="text-3xl font-bold md:text-4xl">
           Buildemics <span className="text-spark">Student Directory</span>

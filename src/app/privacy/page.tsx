@@ -39,8 +39,10 @@ export default function Privacy() {
 
       <h2 className={h2}>Removing your data</h2>
       <p>
-        Turn off consent to hide your profile straight away. To delete your account and all stored data, email the
-        Buildemics team and it will be removed.
+        Turn off consent to hide your profile straight away. To erase everything, use &ldquo;Delete my account and all
+        data&rdquo; on your dashboard: your profile, resume text and notes are permanently removed and your card
+        disappears from the directory, sitemap and <code>llms.txt</code>. Search engines and AI tools may keep copies
+        they already fetched until they refresh.
       </p>
     </article>
   );
