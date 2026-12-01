@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { auth, signOut } from "@/auth";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   description: "Public directory of Buildemics students: research, projects and skills.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth();
   return (
     <html lang="en" className={inter.variable}>
       <body className="min-h-screen antialiased">
@@ -19,9 +21,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/" className="text-lg font-bold text-ink">
               Build<span className="text-spark">emics</span>
             </a>
-            <a href="/dashboard" className="rounded-lg bg-spark px-4 py-2 text-sm font-semibold text-white hover:bg-deep">
-              Sign in
-            </a>
+            {session?.user ? (
+              <div className="flex items-center gap-3">
+                <a href="/dashboard" className="text-sm font-semibold text-spark hover:text-deep">
+                  My profile
+                </a>
+                <form
+                  action={async () => {
+                    "use server";
+                    await signOut({ redirectTo: "/" });
+                  }}
+                >
+                  <button className="rounded-lg border border-ink/20 px-3 py-1.5 text-sm font-semibold hover:bg-lavender">
+                    Sign out
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <a href="/login" className="rounded-lg bg-spark px-4 py-2 text-sm font-semibold text-white hover:bg-deep">
+                Sign in
+              </a>
+            )}
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
