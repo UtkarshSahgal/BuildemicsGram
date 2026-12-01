@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getOrCreateProfile } from "@/lib/profile";
 import { ConsentToggle } from "@/components/ConsentToggle";
+import { InputsForm } from "@/components/InputsForm";
 
 export const metadata = { title: "Your profile" };
 
@@ -31,7 +32,14 @@ export default async function Dashboard() {
 
       <section className="rounded-2xl bg-white p-6 shadow-sm">
         <h2 className="text-lg font-semibold">Resume and projects</h2>
-        <p className="mt-1 text-sm text-ink/70">Upload and AI profile generation arrive in the next steps.</p>
+        <p className="mt-1 mb-4 text-sm text-ink/70">
+          Add what you have. Messy or partial is fine; AI will turn it into a profile you can edit.
+        </p>
+        <InputsForm
+          hasResume={Boolean(profile.resumeText)}
+          resumeChars={profile.resumeText?.length ?? 0}
+          notes={profile.projectNotes ?? ""}
+        />
       </section>
     </div>
   );
