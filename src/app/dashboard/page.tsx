@@ -1,16 +1,38 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { getOrCreateProfile } from "@/lib/profile";
+import { ConsentToggle } from "@/components/ConsentToggle";
 
 export const metadata = { title: "Your profile" };
 
 export default async function Dashboard() {
   const session = await auth();
-  if (!session?.user) redirect("/login");
+  if (!session?.user?.id) redirect("/login");
+
+  const profile = await getOrCreateProfile(session.user);
+  const isPublic = profile.consentPublic && profile.published;
 
   return (
-    <section className="rounded-2xl bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold">Welcome, {session.user.name ?? session.user.email}</h1>
-      <p className="mt-2 text-ink/70">Your profile tools will appear here in the next steps.</p>
-    </section>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Welcome, {session.user.name ?? session.user.email}</h1>
+        <p className="mt-1 text-ink/70">
+          Status:{" "}
+          <span className={`font-semibold ${isPublic ? "text-spark" : "text-ink"}`}>
+            {isPublic ? "Public in the directory" : "Private (not listed)"}
+          </span>
+        </p>
+      </div>
+
+      <section className="rounded-2xl bg-lavender p-6">
+        <h2 className="mb-4 text-sm font-semibold tracking-wide text-spark uppercase">Privacy and consent</h2>
+        <ConsentToggle initial={profile.consentPublic} />
+      </section>
+
+      <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold">Resume and projects</h2>
+        <p className="mt-1 text-sm text-ink/70">Upload and AI profile generation arrive in the next steps.</p>
+      </section>
+    </div>
   );
 }
