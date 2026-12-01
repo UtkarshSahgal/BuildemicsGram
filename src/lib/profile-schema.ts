@@ -35,7 +35,19 @@ export const profileSchema = z.object({
   research: z.array(researchItem).max(5),
   projects: z.array(projectItem).max(8),
   links: z.array(linkItem).max(8),
+  // Per-field privacy. Hidden fields are never shown publicly, in structured data, or in llms.txt.
   hideSchool: z.boolean(),
+  hideGrade: z.boolean(),
+  hideLinks: z.boolean(),
+  showContactEmail: z.boolean(),
+  contactEmail: z
+    .string()
+    .trim()
+    .max(120)
+    .refine((v) => v === "" || z.email().safeParse(v).success, "Enter a valid email address"),
+}).refine((p) => !p.showContactEmail || p.contactEmail !== "", {
+  message: "Add a contact email, or turn off \"show contact email\"",
+  path: ["contactEmail"],
 });
 export type ProfileData = z.infer<typeof profileSchema>;
 
@@ -118,6 +130,11 @@ export function normalizeProfile(raw: z.infer<typeof llmProfileSchema>): Profile
       .map((l) => ({ label: clip(l.label, 60), url: safeUrl(l.url) }))
       .filter((l): l is { label: string; url: string } => Boolean(l.label && l.url))
       .slice(0, 8),
+    // Privacy settings belong to the student, never to the AI: defaults here, preserved by the editor.
     hideSchool: false,
+    hideGrade: false,
+    hideLinks: false,
+    showContactEmail: false,
+    contactEmail: "",
   };
 }

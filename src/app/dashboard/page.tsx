@@ -66,6 +66,10 @@ export default async function Dashboard() {
             projects: (profile.projects ?? []) as ProfileData["projects"],
             links: (profile.links ?? []) as ProfileData["links"],
             hideSchool: profile.hideSchool,
+            hideGrade: profile.hideGrade,
+            hideLinks: profile.hideLinks,
+            showContactEmail: profile.showContactEmail,
+            contactEmail: profile.contactEmail ?? "",
           }}
           canGenerate={Boolean(profile.resumeText || profile.projectNotes)}
           consent={profile.consentPublic}

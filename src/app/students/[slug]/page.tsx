@@ -44,6 +44,7 @@ export default async function StudentPage({ params }: Props) {
     jobTitle: "Student",
     ...(p.headline ? { description: p.headline } : {}),
     ...(p.school ? { alumniOf: { "@type": "EducationalOrganization", name: p.school } } : {}),
+    ...(p.contactEmail ? { email: p.contactEmail } : {}), // only present if the student opted in
     knowsAbout: [...p.skills, ...p.subjects],
     sameAs: p.links.map((l) => l.url),
     memberOf: { "@type": "Organization", name: "Buildemics", url: SITE_URL },
@@ -114,6 +115,15 @@ export default async function StudentPage({ params }: Props) {
               )}
             </div>
           ))}
+        </section>
+      )}
+
+      {p.contactEmail && (
+        <section className="space-y-2">
+          <h2 className="text-xl font-bold">Contact</h2>
+          <a href={`mailto:${p.contactEmail}`} className="font-semibold break-all text-spark hover:text-deep">
+            {p.contactEmail}
+          </a>
         </section>
       )}
 

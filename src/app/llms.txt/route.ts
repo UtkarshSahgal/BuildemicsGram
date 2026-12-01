@@ -12,7 +12,7 @@ export async function GET() {
   const others = profiles.filter((p) => !p.isFeaturedResearcher);
 
   const line = (p: (typeof profiles)[number]) => {
-    const meta = [p.grade, p.hideSchool ? null : p.school].filter(Boolean).join(", ");
+    const meta = [p.grade, p.school].filter(Boolean).join(", "); // hidden fields are already null
     const detail = [p.headline?.replace(/[.\s]+$/, ""), p.skills.length ? `Skills: ${p.skills.slice(0, 8).join(", ")}` : ""]
       .filter(Boolean)
       .join(". ");

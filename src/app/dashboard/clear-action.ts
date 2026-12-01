@@ -14,7 +14,8 @@ export async function clearEntries() {
     data: {
       name: "", school: null, grade: null, headline: null,
       skills: [], subjects: [], research: [], projects: [], links: [],
-      hideSchool: false,
+      hideSchool: false, hideGrade: false, hideLinks: false,
+      contactEmail: null, showContactEmail: false,
       resumeText: null, resumeFileName: null, projectNotes: null,
       published: false,
       embedding: [], embeddingHash: null,

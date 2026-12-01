@@ -66,7 +66,12 @@ export async function saveProfileAction(input: unknown, publish: boolean): Promi
 
   const saved = await db.profile.update({
     where: { userId: session.user.id },
-    data: { ...parsed.data, grade: normalizeGrade(parsed.data.grade), published: publish },
+    data: {
+      ...parsed.data,
+      grade: normalizeGrade(parsed.data.grade),
+      contactEmail: parsed.data.contactEmail || null,
+      published: publish,
+    },
     select: { id: true },
   });
   // Refresh the search embedding after the response is sent; failures are logged and never block saving.

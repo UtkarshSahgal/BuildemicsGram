@@ -48,8 +48,10 @@ work on environmental science or water sustainability.
 ## Privacy
 
 - Nothing public without explicit consent; revocable instantly.
-- Optional "hide my school" per profile (never exposed in the directory, page, JSON-LD or `llms.txt`).
-- Emails are never shown publicly. See `/privacy`.
+- Per-field privacy: hide school, hide grade, hide links, and an opt-in public contact email (off by default).
+  Rules are applied in one place (`src/lib/directory.ts`), so a hidden field is also absent from search, filters,
+  JSON-LD, `llms.txt` and the Open Graph image. Regenerating with AI never resets these choices.
+- The sign-in email is never shown publicly. See `/privacy`.
 
 ## Featured researchers
 

@@ -44,6 +44,11 @@ model Profile {
 
   // Per-field privacy.
   hideSchool Boolean @default(false)
+  hideGrade  Boolean @default(false)
+  hideLinks  Boolean @default(false)
+  // Contact email is opt-in: it is shown publicly only if showContactEmail is true.
+  contactEmail     String?
+  showContactEmail Boolean @default(false)
 
   // Raw inputs kept so the AI can be re-run.
   resumeText   String? @db.Text

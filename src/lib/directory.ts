@@ -37,54 +37,65 @@ async function loadPublic(): Promise<Loaded[]> {
     where: publicWhere,
     orderBy: [{ isFeaturedResearcher: "desc" }, { updatedAt: "desc" }],
     select: {
-      slug: true, name: true, school: true, hideSchool: true, grade: true, headline: true,
+      slug: true, name: true, school: true, hideSchool: true, grade: true, hideGrade: true, headline: true,
       skills: true, subjects: true, projects: true, research: true, isFeaturedResearcher: true,
       embedding: true,
     },
   });
-  return rows.map(({ hideSchool, projects, research, ...r }) => ({
+  // Privacy is applied here, once: a hidden field never leaves this function (so it also can't be searched or filtered on).
+  return rows.map(({ hideSchool, hideGrade, projects, research, ...r }) => ({
     ...r,
-    grade: normalizeGrade(r.grade),
+    grade: hideGrade ? null : normalizeGrade(r.grade),
     school: hideSchool ? null : r.school,
     projects: (projects ?? []) as ProfileData["projects"],
     research: (research ?? []) as ProfileData["research"],
   }));
 }
 
-export type PublicProfile = DirectoryProfile & { links: ProfileData["links"]; updatedAt: Date };
+export type PublicProfile = DirectoryProfile & {
+  links: ProfileData["links"];
+  contactEmail: string | null; // only set when the student opted in to show it
+  updatedAt: Date;
+};
 
-/** Returns null unless the profile is public (consent + published). */
+/** Returns null unless the profile is public (consent + published). Privacy settings are applied here. */
 export async function getPublicProfile(slug: string): Promise<PublicProfile | null> {
   const r = await db.profile.findFirst({
     where: { slug, ...publicWhere },
     select: {
-      slug: true, name: true, school: true, hideSchool: true, grade: true, headline: true,
-      skills: true, subjects: true, projects: true, research: true, links: true,
-      isFeaturedResearcher: true, updatedAt: true,
+      slug: true, name: true, school: true, hideSchool: true, grade: true, hideGrade: true, headline: true,
+      skills: true, subjects: true, projects: true, research: true, links: true, hideLinks: true,
+      contactEmail: true, showContactEmail: true, isFeaturedResearcher: true, updatedAt: true,
     },
   });
   if (!r) return null;
-  const { hideSchool, projects, research, links, ...rest } = r;
+  const { hideSchool, hideGrade, hideLinks, showContactEmail, projects, research, links, ...rest } = r;
   return {
     ...rest,
-    grade: normalizeGrade(rest.grade),
+    grade: hideGrade ? null : normalizeGrade(rest.grade),
     school: hideSchool ? null : r.school,
     projects: (projects ?? []) as ProfileData["projects"],
     research: (research ?? []) as ProfileData["research"],
-    links: (links ?? []) as ProfileData["links"],
+    links: hideLinks ? [] : ((links ?? []) as ProfileData["links"]),
+    contactEmail: showContactEmail ? r.contactEmail : null,
   };
 }
 
-/** Slugs + last-modified of all public profiles (sitemap, llms.txt). */
+/** Slugs + last-modified of all public profiles (sitemap, llms.txt). Hidden fields are already removed. */
 export async function listPublicForIndex() {
-  return db.profile.findMany({
+  const rows = await db.profile.findMany({
     where: publicWhere,
     orderBy: [{ isFeaturedResearcher: "desc" }, { updatedAt: "desc" }],
     select: {
       slug: true, name: true, headline: true, skills: true, subjects: true,
-      isFeaturedResearcher: true, updatedAt: true, grade: true, school: true, hideSchool: true,
+      isFeaturedResearcher: true, updatedAt: true, grade: true, hideGrade: true, school: true, hideSchool: true,
     },
   });
+  return rows.map(({ hideSchool, hideGrade, ...r }) => ({
+    ...r,
+    grade: hideGrade ? null : normalizeGrade(r.grade),
+    school: hideSchool ? null : r.school,
+  }));
 }
 
 /**

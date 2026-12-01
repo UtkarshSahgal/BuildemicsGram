@@ -26,8 +26,10 @@ export default function Privacy() {
 
       <h2 className={h2}>What becomes public</h2>
       <p>
-        Only the profile fields you published, and only while consent is on. Your email is never shown. You can hide
-        your school name separately. Public pages can be read by search engines and AI assistants, which may quote them.
+        Only the profile fields you published, and only while consent is on. Your sign-in email is never shown. You can
+        also hide your school, your grade and your links individually, and you can choose to show a separate contact
+        email (off by default). Hidden fields are removed from your card, your profile page, search, structured data
+        and <code>llms.txt</code>. Public pages can be read by search engines and AI assistants, which may quote them.
       </p>
 
       <h2 className={h2}>AI processing</h2>
