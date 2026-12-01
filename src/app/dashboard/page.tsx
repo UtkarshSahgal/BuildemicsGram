@@ -3,6 +3,8 @@ import { auth } from "@/auth";
 import { getOrCreateProfile } from "@/lib/profile";
 import { ConsentToggle } from "@/components/ConsentToggle";
 import { InputsForm } from "@/components/InputsForm";
+import { ProfileEditor } from "@/components/ProfileEditor";
+import type { ProfileData } from "@/lib/profile-schema";
 
 export const metadata = { title: "Your profile" };
 
@@ -39,6 +41,31 @@ export default async function Dashboard() {
           hasResume={Boolean(profile.resumeText)}
           resumeChars={profile.resumeText?.length ?? 0}
           notes={profile.projectNotes ?? ""}
+        />
+      </section>
+
+      <section className="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold">Your profile card</h2>
+        <p className="mt-1 mb-4 text-sm text-ink/70">
+          Generate a draft with AI, then edit every field. Nothing is public until you publish and consent is on.
+        </p>
+        <ProfileEditor
+          initial={{
+            name: profile.name,
+            school: profile.school,
+            grade: profile.grade,
+            headline: profile.headline ?? "",
+            skills: profile.skills,
+            subjects: profile.subjects,
+            research: (profile.research ?? []) as ProfileData["research"],
+            projects: (profile.projects ?? []) as ProfileData["projects"],
+            links: (profile.links ?? []) as ProfileData["links"],
+            hideSchool: profile.hideSchool,
+          }}
+          canGenerate={Boolean(profile.resumeText || profile.projectNotes)}
+          consent={profile.consentPublic}
+          published={profile.published}
+          slug={profile.slug}
         />
       </section>
     </div>

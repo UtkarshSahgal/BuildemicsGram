@@ -49,6 +49,9 @@ model Profile {
   resumeText   String? @db.Text
   projectNotes String? @db.Text
 
+  // For rate-limiting AI generation per user.
+  aiGeneratedAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
