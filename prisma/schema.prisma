@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  profile   Profile?
+}
+
+model Profile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug   String @unique
+
+  // Consent + publishing. A profile is public only if BOTH are true.
+  consentPublic Boolean   @default(false)
+  published     Boolean   @default(false)
+  consentAt     DateTime?
+
+  // Set by admin only.
+  isFeaturedResearcher Boolean @default(false)
+
+  // AI-generated, user-editable fields.
+  name     String   @default("")
+  school   String?
+  grade    String?
+  headline String?
+  skills   String[]
+  subjects String[]
+  research Json     @default("[]")
+  projects Json     @default("[]")
+  links    Json     @default("[]")
+
+  // Per-field privacy.
+  hideSchool Boolean @default(false)
+
+  // Raw inputs kept so the AI can be re-run.
+  resumeText   String? @db.Text
+  projectNotes String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([consentPublic, published, isFeaturedResearcher])
+}
