@@ -23,7 +23,7 @@ export async function saveInputs(_prev: InputsState, formData: FormData): Promis
   const projectNotes = clean(notesRaw).slice(0, 10_000);
   const file = formData.get("resume");
 
-  const data: { projectNotes: string | null; resumeText?: string } = {
+  const data: { projectNotes: string | null; resumeText?: string; resumeFileName?: string } = {
     projectNotes: projectNotes || null,
   };
   let resumeSaved = false;
@@ -52,6 +52,7 @@ export async function saveInputs(_prev: InputsState, formData: FormData): Promis
       };
     }
     data.resumeText = text.slice(0, MAX_TEXT);
+    data.resumeFileName = file.name.replace(/[^\w.\- ()]/g, "_").slice(0, 120) || "resume.pdf";
     resumeSaved = true;
   }
 
@@ -60,6 +61,17 @@ export async function saveInputs(_prev: InputsState, formData: FormData): Promis
 
   return {
     ok: true,
-    message: resumeSaved ? "Resume and notes saved." : "Notes saved.",
+    message: resumeSaved ? `Saved: ${data.resumeFileName} and your notes.` : "Notes saved.",
   };
+}
+
+export async function removeResume(): Promise<InputsState> {
+  const session = await auth();
+  if (!session?.user?.id) return { ok: false, message: "Please sign in again." };
+  await db.profile.update({
+    where: { userId: session.user.id },
+    data: { resumeText: null, resumeFileName: null },
+  });
+  revalidatePath("/dashboard");
+  return { ok: true, message: "Resume removed." };
 }

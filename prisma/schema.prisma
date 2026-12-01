@@ -47,6 +47,7 @@ model Profile {
 
   // Raw inputs kept so the AI can be re-run.
   resumeText   String? @db.Text
+  resumeFileName String?
   projectNotes String? @db.Text
 
   // For rate-limiting AI generation per user.

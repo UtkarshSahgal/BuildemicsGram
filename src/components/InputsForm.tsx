@@ -1,20 +1,23 @@
 "use client";
 
-import { useActionState } from "react";
-import { saveInputs, type InputsState } from "@/app/dashboard/inputs-action";
+import { useActionState, useTransition } from "react";
+import { removeResume, saveInputs, type InputsState } from "@/app/dashboard/inputs-action";
 
 const initial: InputsState = { ok: false, message: "" };
 
 export function InputsForm({
   hasResume,
   resumeChars,
+  fileName,
   notes,
 }: {
   hasResume: boolean;
   resumeChars: number;
+  fileName: string | null;
   notes: string;
 }) {
   const [state, action, pending] = useActionState(saveInputs, initial);
+  const [removing, startRemove] = useTransition();
 
   return (
     <form action={action} className="space-y-5">
@@ -29,10 +32,28 @@ export function InputsForm({
           accept="application/pdf,.pdf"
           className="mt-2 block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-lavender file:px-4 file:py-2 file:font-semibold file:text-spark hover:file:bg-spark/10"
         />
+        {hasResume ? (
+          <div className="mt-2 flex flex-wrap items-center gap-3 rounded-lg bg-lavender px-3 py-2 text-sm">
+            <span className="font-semibold text-spark">✓ Resume saved</span>
+            <span className="text-ink/70">
+              {fileName ? `${fileName} · ` : ""}
+              {resumeChars.toLocaleString()} characters read
+            </span>
+            <button
+              type="button"
+              disabled={removing}
+              onClick={() => startRemove(async () => void (await removeResume()))}
+              className="ml-auto text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
+            >
+              {removing ? "Removing..." : "Remove"}
+            </button>
+          </div>
+        ) : (
+          <p className="mt-1 text-xs text-ink/60">No resume saved yet.</p>
+        )}
         <p className="mt-1 text-xs text-ink/60">
-          {hasResume
-            ? `Resume on file (${resumeChars.toLocaleString()} characters read). Upload a new one to replace it.`
-            : "No resume uploaded yet. We store only the extracted text, not the PDF file."}
+          The file picker clears after saving. Your resume is stored as text only; the PDF itself is not kept.
+          Choose a new file to replace it.
         </p>
       </div>
 

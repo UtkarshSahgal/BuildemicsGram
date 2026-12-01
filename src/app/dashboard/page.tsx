@@ -40,6 +40,7 @@ export default async function Dashboard() {
         <InputsForm
           hasResume={Boolean(profile.resumeText)}
           resumeChars={profile.resumeText?.length ?? 0}
+          fileName={profile.resumeFileName}
           notes={profile.projectNotes ?? ""}
         />
       </section>
