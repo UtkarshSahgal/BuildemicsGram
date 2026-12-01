@@ -25,6 +25,11 @@ Rules:
 - Only include URLs that appear in the input, written as full http(s) URLs.
 - Keep writing concise, factual and neutral. No marketing language.`;
 
+// Tried in order after LLM_MODEL (gemini-2.5-* is retired for new keys).
+const DEFAULT_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest"];
+const PER_MODEL_TIMEOUT_MS = 20_000;
+const TOTAL_BUDGET_MS = 40_000; // Vercel Hobby allows up to 60s with maxDuration
+
 function parseRetrySeconds(err: unknown): number | undefined {
   const msg = err instanceof Error ? err.message : String(err);
   const m = msg.match(/retry(?:Delay)?["':\s]+(?:in\s+)?(\d+(?:\.\d+)?)\s*s/i);
@@ -32,11 +37,13 @@ function parseRetrySeconds(err: unknown): number | undefined {
 }
 
 export async function generateProfile(resumeText: string | null, projectNotes: string | null): Promise<ProfileData> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  // Tolerate keys pasted with quotes or stray whitespace into a hosting dashboard.
+  const apiKey = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, "");
   if (!apiKey) throw new LlmError("not_configured", "AI is not configured on this server.");
 
-  const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.LLM_MODEL || "gemini-2.5-flash";
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+  // Google retires or overloads models without notice, so fall back through alternatives.
+  const models = [...new Set([process.env.LLM_MODEL?.trim(), ...DEFAULT_MODELS].filter(Boolean) as string[])];
 
   const input = [
     resumeText ? `RESUME TEXT:\n"""\n${resumeText}\n"""` : "",
@@ -45,24 +52,44 @@ export async function generateProfile(resumeText: string | null, projectNotes: s
     .filter(Boolean)
     .join("\n\n");
 
+  const started = Date.now();
   let responseText: string | undefined;
-  try {
-    const res = await ai.models.generateContent({
-      model,
-      contents: input,
-      config: {
-        systemInstruction: SYSTEM,
-        temperature: 0.2,
-        responseMimeType: "application/json",
-        responseJsonSchema: z.toJSONSchema(llmProfileSchema),
-      },
-    });
-    responseText = res.text;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
-      throw new LlmError("quota", "AI quota reached.", parseRetrySeconds(err));
+  let succeeded = false;
+  let sawQuota = false;
+  let retryAfter: number | undefined;
+
+  for (const model of models) {
+    if (Date.now() - started > TOTAL_BUDGET_MS) break; // stay inside the serverless time limit
+    try {
+      const res = await Promise.race([
+        ai.models.generateContent({
+          model,
+          contents: input,
+          config: {
+            systemInstruction: SYSTEM,
+            temperature: 0.2,
+            responseMimeType: "application/json",
+            responseJsonSchema: z.toJSONSchema(llmProfileSchema),
+          },
+        }),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), PER_MODEL_TIMEOUT_MS)),
+      ]);
+      responseText = res.text;
+      succeeded = true;
+      break;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[llm] ${model} failed:`, msg.slice(0, 500)); // server logs only
+      if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
+        sawQuota = true; // free-tier limits are per model, so another model may still work
+        retryAfter = Math.min(retryAfter ?? Infinity, parseRetrySeconds(err) ?? Infinity);
+      }
+      // 400/401/403 (bad request or key) won't be fixed by another model.
+      if (/\b(400|401|403)\b|API key|PERMISSION_DENIED|INVALID_ARGUMENT/i.test(msg) && !/no longer available/i.test(msg)) break;
     }
+  }
+  if (!succeeded) {
+    if (sawQuota) throw new LlmError("quota", "AI quota reached.", Number.isFinite(retryAfter) ? retryAfter : undefined);
     throw new LlmError("unavailable", "The AI service is unavailable right now.");
   }
 

@@ -7,6 +7,8 @@ import { ProfileEditor } from "@/components/ProfileEditor";
 import type { ProfileData } from "@/lib/profile-schema";
 
 export const metadata = { title: "Your profile" };
+// Server actions on this page call the LLM; Vercel's default 10s limit is too short.
+export const maxDuration = 60;
 
 export default async function Dashboard() {
   const session = await auth();
