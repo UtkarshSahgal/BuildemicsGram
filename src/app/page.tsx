@@ -48,7 +48,7 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder='Try "students who did climate research"'
+              placeholder='Try "climate research"'
               aria-label="Search the directory"
               className={input}
             />
