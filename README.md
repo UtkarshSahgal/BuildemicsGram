@@ -60,7 +60,7 @@ npm run dev
 | `TEST_LOGIN_EMAIL`, `TEST_LOGIN_PASSWORD` | Reviewer test account |
 | `ADMIN_EMAILS` | Comma-separated admin emails |
 | `GEMINI_API_KEY`, `LLM_MODEL` | Gemini key; model defaults to `gemini-2.5-flash` |
-| `NEXT_PUBLIC_SITE_URL` | Public origin, used in sitemap, canonical URLs and JSON-LD |
+| `SITE_URL` | Public origin, used in sitemap, canonical URLs and JSON-LD |
 
 ## Sample data
 
