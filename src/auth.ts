@@ -22,7 +22,8 @@ async function upsertUser(email: string, name?: string | null, image?: string | 
     update: {
       ...(name ? { name } : {}),
       ...(image ? { image } : {}),
-      ...(adminEmails.includes(normalized) ? { isAdmin: true } : {}),
+      // ADMIN_EMAILS is the source of truth: adding OR removing an email takes effect at next sign-in.
+      isAdmin: adminEmails.includes(normalized),
     },
     create: {
       email: normalized,

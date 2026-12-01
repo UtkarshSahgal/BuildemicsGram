@@ -5,6 +5,7 @@ import { ConsentToggle } from "@/components/ConsentToggle";
 import { InputsForm } from "@/components/InputsForm";
 import { ProfileEditor } from "@/components/ProfileEditor";
 import { DeleteAccount } from "@/components/DeleteAccount";
+import { ClearEntries } from "@/components/ClearEntries";
 import type { ProfileData } from "@/lib/profile-schema";
 
 export const metadata = { title: "Your profile" };
@@ -76,10 +77,14 @@ export default async function Dashboard() {
       <section className="rounded-2xl border border-red-200 bg-white p-6">
         <h2 className="text-lg font-semibold">Remove my card</h2>
         <p className="mt-1 mb-4 text-sm text-ink/70">
-          To hide your card but keep your data, turn off the consent switch above or unpublish. To erase everything,
-          delete your account: your profile, resume text and notes are permanently removed.
+          To hide your card but keep your data, turn off the consent switch above or unpublish. To start over, clear
+          all entries. To erase everything, delete your account: your profile, resume text and notes are permanently
+          removed.
         </p>
-        <DeleteAccount />
+        <div className="flex flex-wrap gap-3">
+          <ClearEntries />
+          <DeleteAccount />
+        </div>
       </section>
     </div>
   );
