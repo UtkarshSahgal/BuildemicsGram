@@ -19,7 +19,11 @@ async function upsertUser(email: string, name?: string | null, image?: string | 
   const normalized = email.toLowerCase();
   return db.user.upsert({
     where: { email: normalized },
-    update: { ...(name ? { name } : {}), ...(image ? { image } : {}) },
+    update: {
+      ...(name ? { name } : {}),
+      ...(image ? { image } : {}),
+      ...(adminEmails.includes(normalized) ? { isAdmin: true } : {}),
+    },
     create: {
       email: normalized,
       name: name ?? null,
@@ -30,6 +34,7 @@ async function upsertUser(email: string, name?: string | null, image?: string | 
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true, // we deploy behind a platform proxy (Vercel); host is taken from its headers
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [

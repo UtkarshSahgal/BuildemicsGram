@@ -23,6 +23,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </a>
             {session?.user ? (
               <div className="flex items-center gap-3">
+                {session.user.isAdmin && (
+                  <a href="/admin" className="text-sm font-semibold text-spark hover:text-deep">
+                    Admin
+                  </a>
+                )}
                 <a href="/dashboard" className="text-sm font-semibold text-spark hover:text-deep">
                   My profile
                 </a>

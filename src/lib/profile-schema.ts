@@ -68,6 +68,20 @@ export const llmProfileSchema = z.object({
 });
 
 const clip = (s: string | null | undefined, n: number) => (s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+const ROMAN: Record<string, number> = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12 };
+
+/** "Class XI", "11th", "grade 11" -> "Grade 11". Leaves anything unrecognised as written. */
+export function normalizeGrade(g: string | null | undefined): string | null {
+  const v = (g ?? "").trim();
+  if (!v) return null;
+  const m = v.match(/^(?:grade|class|std\.?|standard|year)?\s*(\d{1,2}|[ivx]{1,4})(?:st|nd|rd|th)?\b/i);
+  if (m) {
+    const n = /^\d/.test(m[1]) ? Number(m[1]) : ROMAN[m[1].toLowerCase()];
+    if (n >= 1 && n <= 12) return `Grade ${n}`;
+  }
+  return v;
+}
+
 /** Removes case-insensitive duplicates, keeping the first spelling. */
 const uniq = (xs: string[]) => xs.filter((x, i) => xs.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
 
@@ -81,7 +95,7 @@ export function normalizeProfile(raw: z.infer<typeof llmProfileSchema>): Profile
   return {
     name: clip(raw.name, 100),
     school: clip(raw.school, 150) || null,
-    grade: clip(raw.grade, 40) || null,
+    grade: normalizeGrade(clip(raw.grade, 40)),
     headline: clip(raw.headline, 160),
     skills: uniq(raw.skills.map((s) => clip(s, 40)).filter(Boolean)).slice(0, 20),
     subjects: uniq(raw.subjects.map((s) => clip(s, 40)).filter(Boolean)).slice(0, 10),

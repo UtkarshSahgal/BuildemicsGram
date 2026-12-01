@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getPublicProfile } from "@/lib/directory";
 import { SITE_URL, profileUrl } from "@/lib/site";
 import { ResearcherBadge } from "@/components/ProfileCard";
+import { ShareButton } from "@/components/ShareButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: description(p),
     alternates: { canonical: url },
     openGraph: { type: "profile", url, title: `${p.name} | Buildemics`, description: description(p), siteName: "Buildemics" },
-    twitter: { card: "summary", title: `${p.name} | Buildemics`, description: description(p) },
+    twitter: { card: "summary_large_image", title: `${p.name} | Buildemics`, description: description(p) },
   };
 }
 
@@ -74,6 +75,9 @@ export default async function StudentPage({ params }: Props) {
         <h1 className="text-3xl font-bold md:text-4xl">{p.name}</h1>
         {meta && <p className="mt-1 text-ink/60">{meta}</p>}
         {p.headline && <p className="mt-4 text-lg text-ink/80">{p.headline}</p>}
+        <div className="mt-5">
+          <ShareButton url={url} title={`${p.name} | Buildemics`} />
+        </div>
       </header>
 
       {(p.skills.length > 0 || p.subjects.length > 0) && (

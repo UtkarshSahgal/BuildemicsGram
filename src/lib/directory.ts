@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import type { ProfileData } from "@/lib/profile-schema";
+import { normalizeGrade, type ProfileData } from "@/lib/profile-schema";
 
 /** The ONE definition of "public": consent given AND published. Reuse everywhere. */
 export const publicWhere = { consentPublic: true, published: true } as const;
@@ -39,6 +39,7 @@ async function loadPublic(): Promise<DirectoryProfile[]> {
   });
   return rows.map(({ hideSchool, projects, research, ...r }) => ({
     ...r,
+    grade: normalizeGrade(r.grade),
     school: hideSchool ? null : r.school,
     projects: (projects ?? []) as ProfileData["projects"],
     research: (research ?? []) as ProfileData["research"],
@@ -61,6 +62,7 @@ export async function getPublicProfile(slug: string): Promise<PublicProfile | nu
   const { hideSchool, projects, research, links, ...rest } = r;
   return {
     ...rest,
+    grade: normalizeGrade(rest.grade),
     school: hideSchool ? null : r.school,
     projects: (projects ?? []) as ProfileData["projects"],
     research: (research ?? []) as ProfileData["research"],

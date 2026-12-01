@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { generateProfile, LlmError } from "@/lib/llm";
-import { profileSchema, type ProfileData } from "@/lib/profile-schema";
+import { normalizeGrade, profileSchema, type ProfileData } from "@/lib/profile-schema";
 
 const COOLDOWN_MS = 30_000;
 
@@ -64,7 +64,7 @@ export async function saveProfileAction(input: unknown, publish: boolean): Promi
 
   await db.profile.update({
     where: { userId: session.user.id },
-    data: { ...parsed.data, published: publish },
+    data: { ...parsed.data, grade: normalizeGrade(parsed.data.grade), published: publish },
   });
   revalidatePath("/dashboard");
   revalidatePath("/");
