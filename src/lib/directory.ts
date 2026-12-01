@@ -45,6 +45,41 @@ async function loadPublic(): Promise<DirectoryProfile[]> {
   }));
 }
 
+export type PublicProfile = DirectoryProfile & { links: ProfileData["links"]; updatedAt: Date };
+
+/** Returns null unless the profile is public (consent + published). */
+export async function getPublicProfile(slug: string): Promise<PublicProfile | null> {
+  const r = await db.profile.findFirst({
+    where: { slug, ...publicWhere },
+    select: {
+      slug: true, name: true, school: true, hideSchool: true, grade: true, headline: true,
+      skills: true, subjects: true, projects: true, research: true, links: true,
+      isFeaturedResearcher: true, updatedAt: true,
+    },
+  });
+  if (!r) return null;
+  const { hideSchool, projects, research, links, ...rest } = r;
+  return {
+    ...rest,
+    school: hideSchool ? null : r.school,
+    projects: (projects ?? []) as ProfileData["projects"],
+    research: (research ?? []) as ProfileData["research"],
+    links: (links ?? []) as ProfileData["links"],
+  };
+}
+
+/** Slugs + last-modified of all public profiles (sitemap, llms.txt). */
+export async function listPublicForIndex() {
+  return db.profile.findMany({
+    where: publicWhere,
+    orderBy: [{ isFeaturedResearcher: "desc" }, { updatedAt: "desc" }],
+    select: {
+      slug: true, name: true, headline: true, skills: true, subjects: true,
+      isFeaturedResearcher: true, updatedAt: true, grade: true, school: true, hideSchool: true,
+    },
+  });
+}
+
 /**
  * Filtering is done in memory: the directory is small and project text lives in
  * JSON, which is awkward to search in SQL. Swap for SQL/full-text if it grows to thousands.
