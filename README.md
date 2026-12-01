@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buildemics Student Public Directory
 
-## Getting Started
+Students sign in, give consent, upload a resume or project notes, and AI turns them into an editable profile card
+that appears in a public, searchable directory. Built for the Buildemics Tech Intern Assignment.
 
-First, run the development server:
+**Stack:** Next.js (App Router, TypeScript, Server Components), Tailwind CSS v4, PostgreSQL (Neon), Prisma 7,
+Auth.js v5, Google Gemini with Zod-validated structured output.
+
+## Flow
+
+1. **Sign in** with Google or the reviewer test login.
+2. **Consent**: an opt-in switch, off by default, revocable any time. A profile is public only if consent is on **and** it is published (`publicWhere` in `src/lib/directory.ts`, the single source of truth).
+3. **Upload** a PDF resume (text is extracted server-side; the file is not stored) and/or paste project notes.
+4. **Generate**: Gemini returns JSON for `name, school, grade, headline, skills, subjects, research, projects, links`. The output is validated with Zod and normalised (bad URLs dropped, duplicates removed, grades standardised).
+5. **Edit every field**, then publish.
+6. **Browse** the public directory at `/` with search and skill / subject / grade / project filters, no login needed.
+
+## AI quality and safety
+
+- The resume is treated as untrusted data: the prompt tells the model never to follow instructions inside it, never to invent facts, and to leave unknown fields empty. A planted "ignore all instructions" line in a test resume was ignored.
+- Phone numbers, addresses and emails are excluded from the profile.
+- Scanned or empty PDFs get a clear message asking for pasted text instead.
+- Per-user 30-second cooldown protects the shared free-tier quota; quota errors show a friendly retry message.
+
+## LLM / search-engine indexing
+
+- Server-rendered profile pages at clean URLs: `/students/[slug]`.
+- `schema.org` JSON-LD (`ProfilePage` wrapping a `Person`) on every profile.
+- Dynamic `sitemap.xml`, `robots.txt` (AI crawlers allowed; dashboard and API blocked) and `/llms.txt`.
+- Unique titles, canonical URLs, Open Graph and Twitter tags, plus a generated Open Graph image per profile.
+- Non-public or revoked profiles return 404 and vanish from the sitemap and `llms.txt` immediately.
+- Student-supplied links carry `rel="nofollow ugc"`.
+
+## Privacy
+
+- Nothing public without explicit consent; revocable instantly.
+- Optional "hide my school" per profile (never exposed in the directory, page, JSON-LD or `llms.txt`).
+- Emails are never shown publicly. See `/privacy`.
+
+## Featured researchers
+
+`isFeaturedResearcher` is an admin-only flag, toggled at `/admin` (users listed in `ADMIN_EMAILS`). Featured students get a
+"Buildemics Researcher" badge and sort first.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env   # then fill in values
+npx prisma migrate deploy
+npm run db:seed        # 9 fictional sample profiles
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Postgres connection string (use `sslmode=verify-full`) |
+| `AUTH_SECRET` | Random string for signing sessions (`npx auth secret`) |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth (optional; button hidden if unset) |
+| `TEST_LOGIN_EMAIL`, `TEST_LOGIN_PASSWORD` | Reviewer test account |
+| `ADMIN_EMAILS` | Comma-separated admin emails |
+| `GEMINI_API_KEY`, `LLM_MODEL` | Gemini key; model defaults to `gemini-2.5-flash` |
+| `NEXT_PUBLIC_SITE_URL` | Public origin, used in sitemap, canonical URLs and JSON-LD |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sample data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`prisma/seed.ts` creates nine **fictional** students (fictional schools, mentors and projects; emails end in `@example.invalid`).
 
-## Learn More
+## What I would build next
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the submission note.

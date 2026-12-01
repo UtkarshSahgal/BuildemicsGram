@@ -50,6 +50,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <footer className="mx-auto max-w-6xl px-4 pb-10 text-sm text-ink/60">
+          <a href="/privacy" className="hover:text-spark">Privacy</a>
+          {" · "}
+          <a href="/llms.txt" className="hover:text-spark">llms.txt</a>
+          {" · "}
+          <a href="/sitemap.xml" className="hover:text-spark">Sitemap</a>
+        </footer>
       </body>
     </html>
   );
