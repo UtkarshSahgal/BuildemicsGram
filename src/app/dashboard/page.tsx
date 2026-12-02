@@ -44,6 +44,7 @@ export default async function Dashboard() {
         </p>
         <ProfileEditor
           featured={profile.isFeaturedResearcher}
+          accountEmail={session.user.email ?? ""}
           aiInputs={
             <div>
               <h3 className="font-semibold">Your resume and projects</h3>
@@ -72,7 +73,8 @@ export default async function Dashboard() {
             hideGrade: profile.hideGrade,
             hideLinks: profile.hideLinks,
             showContactEmail: profile.showContactEmail,
-            contactEmail: profile.contactEmail ?? "",
+            // Default to the sign-in email; it stays private unless showContactEmail is switched on.
+            contactEmail: profile.contactEmail ?? session.user.email ?? "",
           }}
           canGenerate={Boolean(profile.resumeText || profile.projectNotes)}
           consent={profile.consentPublic}

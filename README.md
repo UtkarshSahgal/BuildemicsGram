@@ -48,10 +48,12 @@ work on environmental science or water sustainability.
 ## Privacy
 
 - Nothing public without explicit consent; revocable instantly.
-- Per-field privacy: hide school, hide grade, hide links, and an opt-in public contact email (off by default).
+- Per-field privacy: hide school, hide grade, hide links, and an opt-in "show this email on my profile" switch
+  (the sign-in email, or another address; off by default).
   Rules are applied in one place (`src/lib/directory.ts`), so a hidden field is also absent from search, filters,
   JSON-LD, `llms.txt` and the Open Graph image. Regenerating with AI never resets these choices.
-- The sign-in email is never shown publicly. See `/privacy`.
+- The admin page (`/admin`) lists every card with its entry ID, slug, status, and created / last-updated / consent
+  timestamps (IST). See `/privacy`.
 
 ## Featured researchers
 

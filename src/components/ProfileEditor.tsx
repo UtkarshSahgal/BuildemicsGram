@@ -24,7 +24,10 @@ export function ProfileEditor({
   featured,
   slug,
   aiInputs,
+  accountEmail,
 }: {
+  /** The email the student signed in with (e.g. their Gmail). Shown publicly only if they switch it on. */
+  accountEmail: string;
   initial: ProfileData;
   canGenerate: boolean;
   consent: boolean;
@@ -50,7 +53,7 @@ export function ProfileEditor({
     ...p,
     school: p.school?.trim() || null,
     grade: p.grade?.trim() || null,
-    contactEmail: p.contactEmail.trim(),
+    contactEmail: p.contactEmail.trim() || (p.showContactEmail ? accountEmail : ""),
     skills: toList(skills),
     subjects: toList(subjects),
     research: p.research.filter((r) => r.title.trim()),
@@ -229,6 +232,11 @@ export function ProfileEditor({
             ))}
           </Group>
 
+          <div className="space-y-3">
+            <h3 className="font-semibold">Email</h3>
+            <EmailSection accountEmail={accountEmail} p={p} set={set} />
+          </div>
+
           <div className="flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4">
             <button type="button" onClick={makeCard} className={btnPrimary}>Make card</button>
             {hasCard || mode === "ai" ? (
@@ -261,17 +269,7 @@ export function ProfileEditor({
             <Check label="Hide my school" checked={p.hideSchool} onChange={(v) => set("hideSchool", v)} />
             <Check label="Hide my grade" checked={p.hideGrade} onChange={(v) => set("hideGrade", v)} />
             <Check label="Hide my links (GitHub, LinkedIn and so on)" checked={p.hideLinks} onChange={(v) => set("hideLinks", v)} />
-            <Check label="Show a contact email on my profile" checked={p.showContactEmail} onChange={(v) => set("showContactEmail", v)} />
-            {p.showContactEmail && (
-              <div>
-                <label className="mb-1 block text-sm font-semibold" htmlFor="contactEmail">Contact email</label>
-                <input id="contactEmail" type="email" className={field} value={p.contactEmail} maxLength={120}
-                  placeholder="you@example.com" onChange={(e) => set("contactEmail", e.target.value)} />
-                <p className="mt-1 text-xs text-ink/60">
-                  Off by default. Anyone, including spam bots, can read it on your public page. Your sign-in email is never shown.
-                </p>
-              </div>
-            )}
+            <EmailSection accountEmail={accountEmail} p={p} set={set} />
           </fieldset>
 
           <div className="space-y-3 border-t border-ink/10 pt-4">
@@ -318,6 +316,78 @@ function ModeButton({ active, onClick, title, text }: { active: boolean; onClick
       <span className="block font-semibold">{title}</span>
       <span className="mt-1 block text-sm text-ink/70">{text}</span>
     </button>
+  );
+}
+
+/** Shows the student's email with a small switch asking whether to display it on the public profile. */
+function EmailSection({
+  accountEmail,
+  p,
+  set,
+}: {
+  accountEmail: string;
+  p: ProfileData;
+  set: <K extends keyof ProfileData>(k: K, v: ProfileData[K]) => void;
+}) {
+  const usingOther = p.contactEmail !== "" && p.contactEmail.toLowerCase() !== accountEmail.toLowerCase();
+  const [custom, setCustom] = useState(usingOther || !accountEmail);
+  const shown = p.showContactEmail;
+
+  return (
+    <div className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-ink/10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold tracking-wide text-ink/60 uppercase">Your email</p>
+          <p className="text-sm font-semibold break-all">{(custom ? p.contactEmail : accountEmail) || "No email added"}</p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={shown}
+          onClick={() => set("showContactEmail", !shown)}
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition ${
+            shown ? "bg-spark text-white hover:bg-deep" : "border border-spark text-spark hover:bg-lavender"
+          }`}
+        >
+          <span aria-hidden className={`h-2 w-2 rounded-full ${shown ? "bg-white" : "bg-spark/40"}`} />
+          {shown ? "Shown on my profile" : "Show this email on my profile?"}
+        </button>
+      </div>
+
+      {custom && (
+        <input
+          id="contactEmail"
+          type="email"
+          aria-label="Email to show"
+          className={field}
+          value={p.contactEmail}
+          maxLength={120}
+          placeholder="you@example.com"
+          onChange={(e) => set("contactEmail", e.target.value)}
+        />
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink/60">
+        <span>
+          {shown
+            ? "Visible on your public profile page. Anyone, including spam bots, can read it."
+            : "Hidden. Your email is not shown anywhere public."}
+        </span>
+        {accountEmail && (
+          <button
+            type="button"
+            className="font-semibold text-spark hover:underline"
+            onClick={() => {
+              if (custom) set("contactEmail", accountEmail);
+              else set("contactEmail", "");
+              setCustom(!custom);
+            }}
+          >
+            {custom ? "Use my sign-in email instead" : "Use a different email"}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
