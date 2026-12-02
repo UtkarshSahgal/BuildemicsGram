@@ -24,12 +24,12 @@ export function ConsentToggle({ initial }: { initial: boolean }) {
         aria-label="Show my profile in the Buildemics public directory"
         disabled={pending}
         onClick={toggle}
-        className={`relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-spark focus-visible:ring-offset-2 ${
+        className={`relative mt-0.5 h-7 w-12 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-spark focus-visible:ring-offset-2 ${
           checked ? "bg-spark" : "bg-ink/25"
         }`}
       >
         <span
-          className={`absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform ${
+          className={`absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-white shadow ${
             checked ? "translate-x-5" : ""
           }`}
         />

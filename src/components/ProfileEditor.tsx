@@ -309,7 +309,7 @@ function ModeButton({ active, onClick, title, text }: { active: boolean; onClick
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-xl p-4 text-left transition ${
+      className={`rounded-xl p-4 text-left ${
         active ? "bg-lavender ring-2 ring-spark" : "bg-white ring-1 ring-ink/15 hover:ring-spark/50"
       }`}
     >
@@ -345,7 +345,7 @@ function EmailSection({
           role="switch"
           aria-checked={shown}
           onClick={() => set("showContactEmail", !shown)}
-          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition ${
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
             shown ? "bg-spark text-white hover:bg-deep" : "border border-spark text-spark hover:bg-lavender"
           }`}
         >

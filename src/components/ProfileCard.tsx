@@ -1,4 +1,4 @@
-import { CardLink } from "@/components/CardLink";
+import Link from "next/link";
 import type { DirectoryProfile } from "@/lib/directory";
 
 export function ResearcherBadge() {
@@ -15,9 +15,9 @@ export function ResearcherBadge() {
 export function ProfileCard({ p, related = false }: { p: DirectoryProfile; related?: boolean }) {
   const meta = [p.grade, p.school].filter(Boolean).join(" · ");
   return (
-    <CardLink
+    <Link
       href={`/students/${p.slug}`}
-      className={`group flex h-full flex-col rounded-2xl p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-spark focus-visible:outline-none ${
+      className={`group flex h-full flex-col rounded-2xl p-5 shadow-sm hover:shadow-md focus-visible:ring-2 focus-visible:ring-spark focus-visible:outline-none ${
         p.isFeaturedResearcher ? "bg-lavender ring-1 ring-lilac" : "bg-white"
       }`}
     >
@@ -47,6 +47,6 @@ export function ProfileCard({ p, related = false }: { p: DirectoryProfile; relat
       )}
 
       <span className="mt-auto pt-4 text-sm font-semibold text-spark">View profile →</span>
-    </CardLink>
+    </Link>
   );
 }
