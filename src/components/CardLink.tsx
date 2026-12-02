@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRef } from "react";
 
-const SPIN_MS = 700; // rotate + magnify
+const ZOOM_MS = 500; // card zooms in to fill the screen
 const FADE_MS = 220; // overlay fades away once the profile page is on screen
 const MAX_WAIT_MS = 8000; // never leave the overlay up if navigation stalls
 
 /**
- * A directory card link that, on click, spins the card and magnifies it to fill the screen while the
+ * A directory card link that, on click, zooms the card in to fill the screen while the
  * profile page loads underneath, then fades away. It runs alongside Next's own navigation (onNavigate
  * does not cancel it), so new-tab clicks, keyboard use and reduced-motion users get a normal link.
  */
@@ -56,29 +56,27 @@ function playZoom(card: HTMLElement, href: string) {
     zIndex: "61",
     pointerEvents: "none",
     transformOrigin: "center center",
-    backfaceVisibility: "hidden",
     willChange: "transform, opacity",
   });
 
   document.body.append(backdrop, clone);
 
-  // Move the card's centre to the screen's centre, spinning one full turn, then magnify past the edges.
+  // Zoom straight in: the card glides to the screen's centre while growing past the edges, then fades.
   const dx = vw / 2 - (rect.left + rect.width / 2);
   const dy = vh / 2 - (rect.top + rect.height / 2);
-  const cover = Math.max(vw / rect.width, vh / rect.height) * 1.15;
-  const mid = `perspective(1200px) translate(${dx}px, ${dy}px) rotateY(360deg) scale(1.15)`;
+  const cover = Math.max(vw / rect.width, vh / rect.height) * 1.1;
 
-  const spin = clone.animate(
+  const zoom = clone.animate(
     [
-      { transform: "perspective(1200px) translate(0, 0) rotateY(0deg) scale(1)", opacity: 1, offset: 0 },
-      { transform: mid, opacity: 1, offset: 0.6, easing: "cubic-bezier(0.5, 0, 0.75, 0)" },
-      { transform: `perspective(1200px) translate(${dx}px, ${dy}px) rotateY(360deg) scale(${cover})`, opacity: 0, offset: 1 },
+      { transform: "translate(0, 0) scale(1)", opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${cover})`, opacity: 1, offset: 0.75 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${cover})`, opacity: 0 },
     ],
-    { duration: SPIN_MS, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" },
+    { duration: ZOOM_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" },
   );
   backdrop.animate(
-    [{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }],
-    { duration: SPIN_MS, easing: "ease-out", fill: "forwards" },
+    [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }],
+    { duration: ZOOM_MS, easing: "ease-out", fill: "forwards" },
   );
 
   // Keep the backdrop up until the URL has changed to the profile (the new page has rendered), then fade out.
@@ -89,7 +87,7 @@ function playZoom(card: HTMLElement, href: string) {
     const fade = backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, fill: "forwards" });
     fade.onfinish = () => backdrop.remove();
   };
-  spin.finished.then(() => {
+  zoom.finished.then(() => {
     const check = () => {
       if (window.location.pathname === target || performance.now() - started > MAX_WAIT_MS) {
         // One extra frame so the new page has painted before we reveal it.
