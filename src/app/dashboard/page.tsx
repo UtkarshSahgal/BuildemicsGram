@@ -22,7 +22,7 @@ export default async function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Welcome, {session.user.name ?? session.user.email}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome, {session.user.name ?? session.user.email}</h1>
         <p className="mt-1 text-ink/70">
           Status:{" "}
           <span className={`font-semibold ${isPublic ? "text-spark" : "text-ink"}`}>

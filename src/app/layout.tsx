@@ -16,10 +16,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const session = await auth();
   return (
     <html lang="en" className={inter.variable}>
-      <body className="min-h-screen antialiased">
-        <header className="border-b border-ink/10 bg-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <a href="/" className="text-lg font-bold text-ink">
+      <body className="flex min-h-screen flex-col antialiased">
+        <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/70 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+            <a href="/" className="text-lg font-semibold tracking-tight text-ink">
               Build<span className="text-spark">emics</span>
             </a>
             {session?.user ? (
@@ -38,25 +38,33 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     await signOut({ redirectTo: "/" });
                   }}
                 >
-                  <button className="rounded-lg border border-ink/20 px-3 py-1.5 text-sm font-semibold hover:bg-lavender">
+                  <button className="rounded-full bg-lavender px-4 py-1.5 text-sm font-semibold hover:bg-mist">
                     Sign out
                   </button>
                 </form>
               </div>
             ) : (
-              <a href="/login" className="rounded-lg bg-spark px-4 py-2 text-sm font-semibold text-white hover:bg-deep">
+              <a href="/login" className="rounded-full bg-spark px-5 py-2 text-sm font-semibold text-white hover:bg-deep">
                 Sign in
               </a>
             )}
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 text-sm text-ink/60">
-          <a href="/privacy" className="hover:text-spark">Privacy</a>
-          {" · "}
-          <a href="/llms.txt" className="hover:text-spark">llms.txt</a>
-          {" · "}
-          <a href="/sitemap.xml" className="hover:text-spark">Sitemap</a>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+        <footer className="mt-8 bg-night text-sm text-white/70">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8">
+            <p>
+              <span className="font-semibold text-white">
+                Build<span className="text-lilac">emics</span>
+              </span>{" "}
+              Student Directory
+            </p>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1">
+              <a href="/privacy" className="hover:text-white">Privacy</a>
+              <a href="/llms.txt" className="hover:text-white">llms.txt</a>
+              <a href="/sitemap.xml" className="hover:text-white">Sitemap</a>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

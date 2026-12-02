@@ -19,7 +19,7 @@ export function ClearEntries() {
       type="button"
       onClick={onClick}
       disabled={pending}
-      className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-lavender disabled:opacity-60"
+      className="rounded-full border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-lavender disabled:opacity-60"
     >
       {pending ? "Clearing..." : "Clear all entries"}
     </button>

@@ -23,7 +23,7 @@ export function ShareButton({ url, title }: { url: string; title: string }) {
     <button
       type="button"
       onClick={share}
-      className="rounded-lg border border-spark px-4 py-2 text-sm font-semibold text-spark hover:bg-white"
+      className="rounded-full border border-spark px-4 py-2 text-sm font-semibold text-spark hover:bg-white"
     >
       {copied ? "Link copied ✓" : "Share profile"}
     </button>

@@ -35,7 +35,7 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
         </p>
       )}
       <section className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
-        <h1 className="text-3xl font-bold md:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
           Buildemics <span className="text-spark">Student Directory</span>
         </h1>
         <p className="mt-2 max-w-2xl text-ink/70">
@@ -52,11 +52,11 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
               aria-label="Search the directory"
               className={input}
             />
-            <button className="shrink-0 rounded-lg bg-spark px-5 py-2 text-sm font-semibold text-white hover:bg-deep">
+            <button className="shrink-0 rounded-full bg-spark px-5 py-2 text-sm font-semibold text-white hover:bg-deep">
               Search
             </button>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Select name="skill" label="Skill" value={filters.skill} options={facets.skills} />
             <Select name="subject" label="Subject" value={filters.subject} options={facets.subjects} />
             <Select name="grade" label="Grade" value={filters.grade} options={facets.grades} />

@@ -32,7 +32,7 @@ export function CardPreview({ p, featured }: { p: ProfileData; featured: boolean
             <ResearcherBadge />
           </div>
         )}
-        <h3 className="text-lg font-bold">{p.name || "Your name"}</h3>
+        <h3 className="text-lg font-semibold tracking-tight">{p.name || "Your name"}</h3>
         {meta && <p className="mt-0.5 text-sm text-ink/60">{meta}</p>}
         {p.headline && <p className="mt-3 text-sm text-ink/80">{p.headline}</p>}
         {p.skills.length > 0 && (

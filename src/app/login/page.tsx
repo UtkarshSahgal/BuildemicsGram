@@ -39,7 +39,7 @@ export default async function LoginPage({
   return (
     <div className="mx-auto max-w-md space-y-6 rounded-2xl bg-white p-8 shadow-sm">
       <div>
-        <h1 className="text-2xl font-bold">Sign in</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
         <p className="mt-1 text-sm text-ink/70">Create or manage your Buildemics student profile.</p>
       </div>
 
@@ -51,7 +51,7 @@ export default async function LoginPage({
 
       {hasGoogle && (
         <form action={googleLogin}>
-          <button className="w-full rounded-lg bg-spark px-4 py-2.5 font-semibold text-white hover:bg-deep">
+          <button className="w-full rounded-full bg-spark px-4 py-2.5 font-semibold text-white hover:bg-deep">
             Continue with Google
           </button>
         </form>
@@ -61,7 +61,7 @@ export default async function LoginPage({
         <p className="text-sm font-semibold">Reviewer test login</p>
         <input name="email" type="email" required placeholder="Email" className={input} />
         <input name="password" type="password" required placeholder="Password" className={input} />
-        <button className="w-full rounded-lg border border-spark px-4 py-2 font-semibold text-spark hover:bg-white">
+        <button className="w-full rounded-full border border-spark px-4 py-2 font-semibold text-spark hover:bg-white">
           Sign in with test account
         </button>
       </form>

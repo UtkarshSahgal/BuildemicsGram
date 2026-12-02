@@ -73,7 +73,7 @@ export default async function StudentPage({ params }: Props) {
 
       <header className={`rounded-2xl p-6 md:p-8 ${p.isFeaturedResearcher ? "bg-lavender ring-1 ring-lilac" : "bg-white shadow-sm"}`}>
         {p.isFeaturedResearcher && <div className="mb-3"><ResearcherBadge /></div>}
-        <h1 className="text-3xl font-bold md:text-4xl">{p.name}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</h1>
         {meta && <p className="mt-1 text-ink/60">{meta}</p>}
         {p.headline && <p className="mt-4 text-lg text-ink/80">{p.headline}</p>}
         <div className="mt-5">
@@ -90,7 +90,7 @@ export default async function StudentPage({ params }: Props) {
 
       {p.research.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold">Research</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Research</h2>
           {p.research.map((r, i) => (
             <div key={i} className="rounded-2xl bg-white p-5 shadow-sm">
               <h3 className="font-semibold">{r.title}</h3>
@@ -103,7 +103,7 @@ export default async function StudentPage({ params }: Props) {
 
       {p.projects.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold">Projects</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Projects</h2>
           {p.projects.map((r, i) => (
             <div key={i} className="rounded-2xl bg-white p-5 shadow-sm">
               <h3 className="font-semibold">{r.title}</h3>
@@ -120,7 +120,7 @@ export default async function StudentPage({ params }: Props) {
 
       {p.contactEmail && (
         <section className="space-y-2">
-          <h2 className="text-xl font-bold">Contact</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Contact</h2>
           <a href={`mailto:${p.contactEmail}`} className="font-semibold break-all text-spark hover:text-deep">
             {p.contactEmail}
           </a>
@@ -129,11 +129,11 @@ export default async function StudentPage({ params }: Props) {
 
       {p.links.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold">Links</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Links</h2>
           <ul className="flex flex-wrap gap-2">
             {p.links.map((l, i) => (
               <li key={i}>
-                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-block rounded-lg border border-spark px-3 py-1.5 text-sm font-semibold text-spark hover:bg-lavender">
+                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-block rounded-full border border-spark px-3 py-1.5 text-sm font-semibold text-spark hover:bg-lavender">
                   {l.label}
                 </a>
               </li>

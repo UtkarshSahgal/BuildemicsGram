@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
+/* Brand palette and type, matched to buildemics.com */
 @theme inline {
-  --color-spark: #5C1FD0;
-  --color-deep: #2F1AA3;
-  --color-lilac: #BA8CEE;
-  --color-ink: #252829;
-  --color-chalk: #F1F5F6;
-  --color-lavender: #F4F2FF;
+  --color-spark: #5C1FD0; /* primary purple: buttons, links, accents */
+  --color-deep: #2F1AA3; /* darker purple: hover */
+  --color-lilac: #BA8CEE; /* light purple accent */
+  --color-mist: #DCCBFA; /* soft lilac: borders, dots */
+  --color-ink: #252829; /* text */
+  --color-chalk: #F1F5F6; /* page background */
+  --color-lavender: #F4F2FF; /* tinted panels */
+  --color-night: #17123A; /* dark navy band */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -14,4 +17,13 @@ body {
   background: var(--color-chalk);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* buildemics.com uses semibold headings with tight letter-spacing */
+h1 {
+  letter-spacing: -0.035em;
+}
+h2,
+h3 {
+  letter-spacing: -0.02em;
 }

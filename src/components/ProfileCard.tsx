@@ -31,7 +31,7 @@ export function ProfileCard({ p, related = false }: { p: DirectoryProfile; relat
           )}
         </div>
       )}
-      <h2 className="text-lg font-bold group-hover:text-spark">{p.name}</h2>
+      <h2 className="text-lg font-semibold tracking-tight group-hover:text-spark">{p.name}</h2>
       {meta && <p className="mt-0.5 text-sm text-ink/60">{meta}</p>}
       {p.headline && <p className="mt-3 text-sm text-ink/80">{p.headline}</p>}
 

@@ -30,7 +30,7 @@ export function InputsForm({
           name="resume"
           type="file"
           accept="application/pdf,.pdf"
-          className="mt-2 block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-lavender file:px-4 file:py-2 file:font-semibold file:text-spark hover:file:bg-spark/10"
+          className="mt-2 block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-lavender file:px-4 file:py-2 file:font-semibold file:text-spark hover:file:bg-spark/10"
         />
         {hasResume ? (
           <div className="mt-2 flex flex-wrap items-center gap-3 rounded-lg bg-lavender px-3 py-2 text-sm">
@@ -75,7 +75,7 @@ export function InputsForm({
       <div className="flex items-center gap-4">
         <button
           disabled={pending}
-          className="rounded-lg bg-spark px-5 py-2.5 font-semibold text-white hover:bg-deep disabled:opacity-60"
+          className="rounded-full bg-spark px-5 py-2.5 font-semibold text-white hover:bg-deep disabled:opacity-60"
         >
           {pending ? "Saving..." : "Save"}
         </button>

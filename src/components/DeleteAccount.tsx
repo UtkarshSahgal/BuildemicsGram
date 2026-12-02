@@ -18,7 +18,7 @@ export function DeleteAccount() {
       type="button"
       onClick={onClick}
       disabled={pending}
-      className="rounded-lg border border-red-700 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60"
+      className="rounded-full border border-red-700 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60"
     >
       {pending ? "Deleting..." : "Delete my account and all data"}
     </button>

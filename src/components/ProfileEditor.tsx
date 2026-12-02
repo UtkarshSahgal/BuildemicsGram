@@ -7,8 +7,8 @@ import { CardPreview } from "@/components/CardPreview";
 
 const field =
   "w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm outline-none focus:border-spark focus:ring-2 focus:ring-spark/20";
-const btnGhost = "rounded-lg border border-ink/20 px-3 py-1.5 text-sm font-semibold hover:bg-lavender";
-const btnPrimary = "rounded-lg bg-spark px-5 py-2.5 font-semibold text-white hover:bg-deep disabled:opacity-60";
+const btnGhost = "rounded-full border border-ink/20 px-3 py-1.5 text-sm font-semibold hover:bg-lavender";
+const btnPrimary = "rounded-full bg-spark px-5 py-2.5 font-semibold text-white hover:bg-deep disabled:opacity-60";
 
 const toList = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
@@ -149,7 +149,7 @@ export function ProfileEditor({
               type="button"
               onClick={generate}
               disabled={pending || !canGenerate}
-              className="rounded-lg bg-gradient-to-r from-lilac to-deep px-5 py-2.5 font-semibold text-white disabled:opacity-50"
+              className="rounded-full bg-gradient-to-r from-lilac to-deep px-5 py-2.5 font-semibold text-white disabled:opacity-50"
             >
               {pending ? "Generating your card..." : "Generate card with AI"}
             </button>

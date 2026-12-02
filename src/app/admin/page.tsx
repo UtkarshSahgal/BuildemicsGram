@@ -29,7 +29,7 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Admin: student cards</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Admin: student cards</h1>
       <p className="text-sm text-ink/70">
         {profiles.length} entries. Mark students who completed a Buildemics research programme: they get the badge and
         appear first.
@@ -59,7 +59,7 @@ export default async function AdminPage() {
                 </div>
                 <form action={setFeatured.bind(null, p.id, !p.isFeaturedResearcher)}>
                   <button
-                    className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${
+                    className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
                       p.isFeaturedResearcher
                         ? "bg-spark text-white hover:bg-deep"
                         : "border border-spark text-spark hover:bg-lavender"
