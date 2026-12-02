@@ -26,10 +26,17 @@ Rules:
 - Keep writing concise, factual and neutral. No marketing language.
 - The headline must NOT mention the school name, grade, age or location: those have their own fields, which the student can hide. Describe interests and work instead.`;
 
-// Tried in order after LLM_MODEL (gemini-2.5-* is retired for new keys).
-const DEFAULT_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest"];
-const PER_MODEL_TIMEOUT_MS = 20_000;
-const TOTAL_BUDGET_MS = 40_000; // Vercel Hobby allows up to 60s with maxDuration
+// Tried in order after LLM_MODEL (gemini-2.5-* is retired for new keys). The "lite" models come first: they are
+// fastest and stay up when Google's bigger models return 503 "high demand".
+const DEFAULT_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+];
+const PER_MODEL_TIMEOUT_MS = 25_000; // a busy model can still answer slowly, so don't cut it off too early
+const TOTAL_BUDGET_MS = 50_000; // Vercel allows 60s with maxDuration; leave room for validation and saving
 
 function parseRetrySeconds(err: unknown): number | undefined {
   const msg = err instanceof Error ? err.message : String(err);
@@ -60,7 +67,8 @@ export async function generateProfile(resumeText: string | null, projectNotes: s
   let retryAfter: number | undefined;
 
   for (const model of models) {
-    if (Date.now() - started > TOTAL_BUDGET_MS) break; // stay inside the serverless time limit
+    const remaining = TOTAL_BUDGET_MS - (Date.now() - started);
+    if (remaining < 3_000) break; // stay inside the serverless time limit
     try {
       const res = await Promise.race([
         ai.models.generateContent({
@@ -73,7 +81,7 @@ export async function generateProfile(resumeText: string | null, projectNotes: s
             responseJsonSchema: z.toJSONSchema(llmProfileSchema),
           },
         }),
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), PER_MODEL_TIMEOUT_MS)),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), Math.min(PER_MODEL_TIMEOUT_MS, remaining))),
       ]);
       responseText = res.text;
       succeeded = true;

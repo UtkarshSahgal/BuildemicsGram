@@ -78,7 +78,7 @@ npm run dev
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth (optional; button hidden if unset) |
 | `TEST_LOGIN_EMAIL`, `TEST_LOGIN_PASSWORD` | Reviewer test account |
 | `ADMIN_EMAILS` | Comma-separated admin emails |
-| `GEMINI_API_KEY`, `LLM_MODEL` | Gemini key; model defaults to `gemini-2.5-flash` |
+| `GEMINI_API_KEY`, `LLM_MODEL` | Gemini key; optional model to try first (otherwise fast "lite" models, with fallbacks) |
 | `SITE_URL` | Public origin, used in sitemap, canonical URLs and JSON-LD |
 
 ## Sample data
