@@ -23,7 +23,8 @@ Rules:
 - Do not include phone numbers, home addresses, or email addresses anywhere.
 - "research" is for research work with a mentor/lab/programme. Everything else built or made goes in "projects".
 - Only include URLs that appear in the input, written as full http(s) URLs.
-- Keep writing concise, factual and neutral. No marketing language.`;
+- Keep writing concise, factual and neutral. No marketing language.
+- The headline must NOT mention the school name, grade, age or location: those have their own fields, which the student can hide. Describe interests and work instead.`;
 
 // Tried in order after LLM_MODEL (gemini-2.5-* is retired for new keys).
 const DEFAULT_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest"];

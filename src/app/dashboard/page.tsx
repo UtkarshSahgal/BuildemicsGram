@@ -37,24 +37,27 @@ export default async function Dashboard() {
       </section>
 
       <section className="rounded-2xl bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold">Resume and projects</h2>
-        <p className="mt-1 mb-4 text-sm text-ink/70">
-          Add what you have. Messy or partial is fine; AI will turn it into a profile you can edit.
-        </p>
-        <InputsForm
-          hasResume={Boolean(profile.resumeText)}
-          resumeChars={profile.resumeText?.length ?? 0}
-          fileName={profile.resumeFileName}
-          notes={profile.projectNotes ?? ""}
-        />
-      </section>
-
-      <section className="rounded-2xl bg-white p-6 shadow-sm">
         <h2 className="text-lg font-semibold">Your profile card</h2>
         <p className="mt-1 mb-4 text-sm text-ink/70">
-          Generate a draft with AI, then edit every field. Nothing is public until you publish and consent is on.
+          Make your card with AI or by hand. You always see a preview before publishing, and nothing is public until
+          you publish and consent is on.
         </p>
         <ProfileEditor
+          featured={profile.isFeaturedResearcher}
+          aiInputs={
+            <div>
+              <h3 className="font-semibold">Your resume and projects</h3>
+              <p className="mt-1 mb-4 text-sm text-ink/70">
+                Add what you have. Messy or partial is fine; AI will turn it into a card you can check and edit.
+              </p>
+              <InputsForm
+                hasResume={Boolean(profile.resumeText)}
+                resumeChars={profile.resumeText?.length ?? 0}
+                fileName={profile.resumeFileName}
+                notes={profile.projectNotes ?? ""}
+              />
+            </div>
+          }
           initial={{
             name: profile.name,
             school: profile.school,
