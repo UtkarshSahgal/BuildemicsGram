@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Buildemics Student Directory", template: "%s | Buildemics" },
-  description: "Public directory of Buildemics students: research, projects and skills.",
+  title: { default: "Netgram Student Directory", template: "%s | Netgram" },
+  description: "Public directory of Netgram students: research, projects and skills.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +20,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/70 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <a href="/" className="text-lg font-semibold tracking-tight text-ink">
-              Build<span className="text-spark">emics</span>
+              Net<span className="text-spark">gram</span>
             </a>
             {session?.user ? (
               <div className="flex items-center gap-3">
@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8">
             <p>
               <span className="font-semibold text-white">
-                Build<span className="text-lilac">emics</span>
+                Net<span className="text-lilac">gram</span>
               </span>{" "}
               Student Directory
             </p>

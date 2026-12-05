@@ -5,7 +5,7 @@ import { ProfileCard } from "@/components/ProfileCard";
 export const metadata = {
   title: "Student Directory",
   description:
-    "Browse Buildemics students: research projects, builds and skills. Search by skill, subject, grade or project.",
+    "Browse Netgram students: research projects, builds and skills. Search by skill, subject, grade or project.",
 };
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
@@ -36,7 +36,7 @@ export default async function Home({ searchParams }: { searchParams: Params }) {
       )}
       <section className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          Buildemics <span className="text-spark">Student Directory</span>
+          Netgram <span className="text-spark">Student Directory</span>
         </h1>
         <p className="mt-2 max-w-2xl text-ink/70">
           Research, projects and skills from school students building real things with PhD mentors.

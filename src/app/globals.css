@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand palette and type, matched to buildemics.com */
+/* Netgram brand palette and type */
 @theme inline {
   --color-spark: #5C1FD0; /* primary purple: buttons, links, accents */
   --color-deep: #2F1AA3; /* darker purple: hover */
@@ -19,7 +19,7 @@ body {
   font-family: var(--font-sans);
 }
 
-/* buildemics.com uses semibold headings with tight letter-spacing */
+/* Semibold headings with tight letter-spacing */
 h1 {
   letter-spacing: -0.035em;
 }

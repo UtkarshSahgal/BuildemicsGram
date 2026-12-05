@@ -6,7 +6,7 @@ import { setFeatured } from "./actions";
 
 export const metadata = { title: "Admin", robots: { index: false } };
 
-/** Buildemics is in India, so show admin timestamps in IST. */
+/** Netgram's users are in India, so show admin timestamps in IST. */
 const fmt = (d: Date | null) =>
   d
     ? d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " IST"
@@ -31,7 +31,7 @@ export default async function AdminPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold tracking-tight">Admin: student cards</h1>
       <p className="text-sm text-ink/70">
-        {profiles.length} entries. Mark students who completed a Buildemics research programme: they get the badge and
+        {profiles.length} entries. Mark students who completed a Netgram research programme: they get the badge and
         appear first.
       </p>
       <ul className="space-y-3">

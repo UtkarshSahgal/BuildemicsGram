@@ -21,7 +21,7 @@ export function ConsentToggle({ initial }: { initial: boolean }) {
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label="Show my profile in the Buildemics public directory"
+        aria-label="Show my profile in the Netgram public directory"
         disabled={pending}
         onClick={toggle}
         className={`relative mt-0.5 h-7 w-12 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-spark focus-visible:ring-offset-2 ${
@@ -35,7 +35,7 @@ export function ConsentToggle({ initial }: { initial: boolean }) {
         />
       </button>
       <span>
-        <span className="block font-semibold">Show my profile in the Buildemics public directory</span>
+        <span className="block font-semibold">Show my profile in the Netgram public directory</span>
         <span className="mt-1 block text-sm text-ink/70">
           {checked
             ? "Consent given. Your profile appears publicly once you publish it. Turn this off at any time to hide it immediately."

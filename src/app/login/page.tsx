@@ -40,7 +40,7 @@ export default async function LoginPage({
     <div className="mx-auto max-w-md space-y-6 rounded-2xl bg-white p-8 shadow-sm">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-        <p className="mt-1 text-sm text-ink/70">Create or manage your Buildemics student profile.</p>
+        <p className="mt-1 text-sm text-ink/70">Create or manage your Netgram student profile.</p>
       </div>
 
       {error && (

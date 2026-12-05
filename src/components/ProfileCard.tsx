@@ -7,7 +7,7 @@ export function ResearcherBadge() {
       <svg aria-hidden viewBox="0 0 20 20" className="h-3 w-3 fill-current">
         <path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z" />
       </svg>
-      Buildemics Researcher
+      Netgram Researcher
     </span>
   );
 }

@@ -1,7 +1,7 @@
-# Buildemics Student Public Directory
+# Netgram Student Public Directory
 
 Students sign in, give consent, upload a resume or project notes, and AI turns them into an editable profile card
-that appears in a public, searchable directory. Built for the Buildemics Tech Intern Assignment.
+that appears in a public, searchable directory.
 
 **Stack:** Next.js (App Router, TypeScript, Server Components), Tailwind CSS v4, PostgreSQL (Neon), Prisma 7,
 Auth.js v5, Google Gemini with Zod-validated structured output.
@@ -58,7 +58,7 @@ work on environmental science or water sustainability.
 ## Featured researchers
 
 `isFeaturedResearcher` is an admin-only flag, toggled at `/admin` (users listed in `ADMIN_EMAILS`). Featured students get a
-"Buildemics Researcher" badge and sort first.
+"Netgram Researcher" badge and sort first.
 
 ## Run locally
 

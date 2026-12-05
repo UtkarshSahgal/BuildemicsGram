@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Privacy",
-  description: "What the Buildemics Student Directory stores, who can see it, and how to remove it.",
+  description: "What the Netgram Student Directory stores, who can see it, and how to remove it.",
 };
 
 export default function Privacy() {
@@ -8,11 +8,11 @@ export default function Privacy() {
   return (
     <article className="mx-auto max-w-2xl space-y-3 rounded-2xl bg-white p-6 shadow-sm md:p-8">
       <h1 className="text-3xl font-semibold tracking-tight">Privacy</h1>
-      <p className="text-sm text-ink/60">Buildemics Student Directory (demo build)</p>
+      <p className="text-sm text-ink/60">Netgram Student Directory (demo build)</p>
 
       <h2 className={h2}>Nothing is public by default</h2>
       <p>
-        Your profile is hidden until you turn on &ldquo;Show my profile in the Buildemics public directory&rdquo;{" "}
+        Your profile is hidden until you turn on &ldquo;Show my profile in the Netgram public directory&rdquo;{" "}
         <em>and</em> publish it. You can turn consent off at any time and your page disappears from the directory,
         the sitemap and <code>llms.txt</code> immediately.
       </p>

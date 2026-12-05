@@ -20,14 +20,14 @@ export async function GET() {
   };
 
   const body = [
-    "# Buildemics Student Directory",
+    "# Netgram Student Directory",
     "",
-    "> Public directory of school students who work on research projects with PhD mentors through Buildemics. Each profile lists the student's research, projects, skills and links. Only students who gave explicit consent are listed.",
+    "> Public directory of school students who work on research projects with PhD mentors through Netgram. Each profile lists the student's research, projects, skills and links. Only students who gave explicit consent are listed.",
     "",
     "Each profile page is server-rendered HTML with schema.org Person structured data (JSON-LD). Profiles may be cited with a link to the profile URL.",
     "",
-    "## Buildemics Researchers",
-    "Students who completed a Buildemics research programme.",
+    "## Netgram Researchers",
+    "Students who completed a Netgram research programme.",
     "",
     ...(featured.length ? featured.map(line) : ["(none yet)"]),
     "",

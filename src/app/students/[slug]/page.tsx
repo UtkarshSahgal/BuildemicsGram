@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 function description(p: NonNullable<Awaited<ReturnType<typeof getPublicProfile>>>) {
   const parts = [p.headline, p.skills.length ? `Skills: ${p.skills.slice(0, 6).join(", ")}.` : ""];
-  return parts.filter(Boolean).join(" ").slice(0, 200) || `${p.name} is a Buildemics student.`;
+  return parts.filter(Boolean).join(" ").slice(0, 200) || `${p.name} is a Netgram student.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return { title: "Profile not found", robots: { index: false } };
   const url = profileUrl(p.slug);
   return {
-    title: `${p.name}${p.isFeaturedResearcher ? " · Buildemics Researcher" : ""}`,
+    title: `${p.name}${p.isFeaturedResearcher ? " · Netgram Researcher" : ""}`,
     description: description(p),
     alternates: { canonical: url },
-    openGraph: { type: "profile", url, title: `${p.name} | Buildemics`, description: description(p), siteName: "Buildemics" },
-    twitter: { card: "summary_large_image", title: `${p.name} | Buildemics`, description: description(p) },
+    openGraph: { type: "profile", url, title: `${p.name} | Netgram`, description: description(p), siteName: "Netgram" },
+    twitter: { card: "summary_large_image", title: `${p.name} | Netgram`, description: description(p) },
   };
 }
 
@@ -47,9 +47,9 @@ export default async function StudentPage({ params }: Props) {
     ...(p.contactEmail ? { email: p.contactEmail } : {}), // only present if the student opted in
     knowsAbout: [...p.skills, ...p.subjects],
     sameAs: p.links.map((l) => l.url),
-    memberOf: { "@type": "Organization", name: "Buildemics", url: SITE_URL },
+    memberOf: { "@type": "Organization", name: "Netgram", url: SITE_URL },
     ...(p.isFeaturedResearcher
-      ? { award: "Buildemics Researcher (completed a Buildemics research programme)" }
+      ? { award: "Netgram Researcher (completed a Netgram research programme)" }
       : {}),
   };
   const jsonLd = {
@@ -77,7 +77,7 @@ export default async function StudentPage({ params }: Props) {
         {meta && <p className="mt-1 text-ink/60">{meta}</p>}
         {p.headline && <p className="mt-4 text-lg text-ink/80">{p.headline}</p>}
         <div className="mt-5">
-          <ShareButton url={url} title={`${p.name} | Buildemics`} />
+          <ShareButton url={url} title={`${p.name} | Netgram`} />
         </div>
       </header>
 
